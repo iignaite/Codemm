@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/main.js"></script>
   <script type="module" src="/hero.js"></script>
+  <script type="module" src="/signup.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Codemm","applicationCategory":"EducationalApplication","operatingSystem":"macOS, Windows","description":"A free app for learning to code with Claude Code, Codex or Cursor. Your agent writes the lessons and exercises, Codemm tests every exercise before you see it, and the tutor gives hints without editing your code.","url":"%SITE_URL%/","image":"%SITE_URL%/og.png","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Gaille Amolong"},"sameAs":["https://github.com/iignaite/Codemm"]}</script>
 </head>
@@ -241,7 +242,15 @@
             <span class="btn-detail">From GitHub Releases</span>
           </a>
         </div>
-        <p class="watch-note">Not at your computer? <a href="https://github.com/iignaite/Codemm">Watch Codemm on GitHub</a>, choosing Releases, to hear about new versions.</p>
+        <form class="signup" data-signup hidden>
+          <label for="signup-email">Not at your computer? Get an email when a new version is out.</label>
+          <div class="signup-row">
+            <input id="signup-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            <input name="website" tabindex="-1" autocomplete="off" hidden>
+            <button class="btn secondary" type="submit"><span class="btn-label">Notify me</span></button>
+          </div>
+          <p class="signup-status" role="status"></p>
+        </form>
         <div class="after">
           <section class="card first-launch" aria-labelledby="first-launch-title" data-unsigned hidden>
             <h2 id="first-launch-title">Opening Codemm the first time</h2>
