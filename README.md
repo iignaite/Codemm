@@ -12,7 +12,7 @@
   </picture>
 </p>
 
-<p align="center"><strong>Learn any language or framework one step at a time, with your own coding agent as the tutor.</strong></p>
+<p align="center"><strong>Your coding agent, now your tutor.</strong><br>It writes the exercises. You write the code.</p>
 
 <p align="center">
   <a href="https://github.com/iignaite/Codemm/actions/workflows/ci.yml"><img src="https://github.com/iignaite/Codemm/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
@@ -27,6 +27,8 @@
   ·
   <a href="https://medium.com/@gaille.amolong1/why-learning-to-code-with-ai-doesnt-stick-a9330d7f492a"><strong>Read the story behind it</strong></a>
 </p>
+
+<p align="center">⭐ If Codemm helps you learn, star it. That's how other learners find it.</p>
 
 ## What is Codemm
 
@@ -110,6 +112,9 @@ This sets up Claude Code, Codex and Cursor; use `--host claude` (repeatable) to 
 | `codemm track rebuild <id@version>` | Rebuild a track image and re-verify its exercises |
 
 Your agent uses the MCP tools `list_tracks`, `save_track`, `save_roadmap`, `get_roadmap`, `next_step`, `save_exercise`, `get_exercise`, `check`, `progress`, `save_lesson`, `get_lesson` and `mark_lesson_read`.
+
+The server is listed on Glama, where you can browse its tools:
+[![Codemm MCP server](https://glama.ai/mcp/servers/iignaite/Codemm/badges/score.svg)](https://glama.ai/mcp/servers/iignaite/Codemm)
 
 ## What's verified
 
