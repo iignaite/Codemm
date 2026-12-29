@@ -1,5 +1,5 @@
 const KEY = 'codemm:release-emails';
-const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+const EMAIL = /^[a-z0-9][a-z0-9._%+-]*@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const answer = (status, headers) => new Response(null, { status, headers });
 
 export async function subscribe(request, env, send = fetch) {

@@ -26,7 +26,8 @@ test/     node:test suites
 - **Where:** a Redis database from the Vercel Marketplace (Upstash), connected to the `codemm` project. Vercel gives the function `KV_REST_API_URL` and `KV_REST_API_TOKEN`; no code or file holds them. Without them the function answers 503 and the box says it didn't save.
 - **The list** is one Redis hash, `codemm:release-emails`: each field is an address and its value is the time. Read or export it in the database's data browser. To remove someone, delete their field.
 - **Sending** is by hand, from the owner's personal address, with the list in Bcc. Every email says how to be removed.
-- **Spam:** the function takes only a JSON POST of at most 1000 characters, so another site can't post from a visitor's browser, and it drops posts that fill a field people never see. It has no rate limit.
+- **Spam:** the function takes only a JSON POST of at most 1000 characters, so another site can't post from a visitor's browser, and it drops posts that fill a field people never see. It has no rate limit, and it doesn't confirm that an address belongs to the person who typed it.
+- **What counts as an address:** letters, digits and `._%+-` before the `@`, starting with a letter or digit, then letters, digits and hyphens in each part of the domain. Nothing a spreadsheet would run as a formula when the list is opened can be saved.
 
 ## Numbers
 

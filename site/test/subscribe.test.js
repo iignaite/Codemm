@@ -30,13 +30,24 @@ test('a valid address is saved once, lowercased, with the time it was given', as
 
 test('anything that is not an email address is refused and nothing is saved', async () => {
   const s = store();
-  const bad = ['', 'nope', 'a@b', 'a b@c.co', '@c.co', 'a@.co', `${'a'.repeat(250)}@b.co`, 42, null, ['a@b.co']];
+  const bad = ['', 'nope', 'a@b', 'a b@c.co', '@c.co', 'a@.co', `${'a'.repeat(250)}@b.co`, 42, null, ['a@b.co'],
+    // Nothing a spreadsheet would run as a formula when the list is opened, and no markup or separators.
+    '=hyperlink("http://x@evil.co/a","click")', '=1+1@b.co', '+a@b.co', '-a@b.co', '@a@b.co', 'a@b.co/x',
+    'a,b@c.co', 'a;b@c.co', '<a>@b.co', 'a"b@c.co', "a'b@c.co", 'a\u0000b@c.co', 'é@b.co', 'a@b_c.co'];
   for (const email of bad) assert.equal((await subscribe(post({ email }), env, s.send)).status, 400, JSON.stringify(email));
   assert.equal((await subscribe(post({}), env, s.send)).status, 400);
   assert.equal((await subscribe(post('not json'), env, s.send)).status, 400);
   assert.equal((await subscribe(post('"a@b.co"'), env, s.send)).status, 400);
   assert.equal((await subscribe(post({ email: 'a@b.co', note: 'x'.repeat(2000) }), env, s.send)).status, 400);
   assert.equal(s.calls.length, 0);
+});
+
+test('ordinary addresses are accepted, with dots, plus tags and subdomains', async () => {
+  const s = store();
+  for (const email of ['first.last+tag@sub.example.co', 'a_b%c@x-y.io', '9lives@example.com']) {
+    assert.equal((await subscribe(post({ email }), env, s.send)).status, 204, email);
+  }
+  assert.equal(s.calls.length, 3);
 });
 
 test('only a JSON POST is accepted, so another site cannot post for a visitor', async () => {
