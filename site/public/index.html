@@ -149,7 +149,7 @@
           <div class="row-text">
             <span class="step" aria-hidden="true">1</span>
             <h3>Connect your agent.</h3>
-            <p>Codemm checks this computer first: Docker installed, running, and the sandbox working.</p>
+            <p>Claude Code, Codex or Cursor. Codemm checks your computer first.</p>
           </div>
           <figure class="frame tilt"><img src="/img/app-check-960.webp" srcset="/img/app-check-960.webp 960w, /img/app-check-1920.webp 1920w" sizes="(min-width: 900px) 640px, 92vw" width="1440" height="860" loading="lazy" alt="Check this computer: Docker is installed, Docker is running, and the sandbox works, each marked Ready."></figure>
         </div>
@@ -158,7 +158,7 @@
           <div class="row-text">
             <span class="step" aria-hidden="true">2</span>
             <h3>Say what you want to learn.</h3>
-            <p>Any language or framework. Your agent drafts a roadmap. Rename, reorder, add or remove topics, then approve it.</p>
+            <p>Any language or framework. Your agent drafts the roadmap, you approve it.</p>
           </div>
           <figure class="frame tilt"><img src="/img/app-roadmap-960.webp" srcset="/img/app-roadmap-960.webp 960w, /img/app-roadmap-1920.webp 1920w" sizes="(min-width: 900px) 640px, 92vw" width="1440" height="860" loading="lazy" alt="A React roadmap with topics from JavaScript basics to Events, each one editable, and an Approve button."></figure>
         </div>
@@ -167,7 +167,7 @@
           <div class="row-text">
             <span class="step" aria-hidden="true">3</span>
             <h3>Agree to setup once.</h3>
-            <p>Your agent proposes the environment for the language. Codemm shows you the files and builds exactly those, only after you agree.</p>
+            <p>You see the files before anything is built.</p>
           </div>
           <figure class="frame tilt"><img src="/img/app-setup-960.webp" srcset="/img/app-setup-960.webp 960w, /img/app-setup-1920.webp 1920w" sizes="(min-width: 900px) 640px, 92vw" width="1440" height="860" loading="lazy" alt="A dialog asks: Set up React on this computer? Setup runs code your agent wrote, with internet access. Graded runs are offline."></figure>
         </div>
@@ -176,7 +176,7 @@
           <div class="row-text">
             <span class="step" aria-hidden="true">4</span>
             <h3>Practice, then check.</h3>
-            <p>Read the lesson, write the code, and use Try it for the visible tests. Check grades every test and tracks what you've mastered.</p>
+            <p>Write the code. Check grades it and tracks what you've mastered.</p>
           </div>
           <figure class="frame tilt"><img src="/img/app-passed-960.webp" srcset="/img/app-passed-960.webp 960w, /img/app-passed-1920.webp 1920w" sizes="(min-width: 900px) 640px, 92vw" width="1440" height="860" loading="lazy" alt="The results read 4 of 4 passed. JavaScript basics mastered."></figure>
         </div>
@@ -206,14 +206,14 @@
           <li>The tests reject the incorrect versions your agent wrote.</li>
         </ul>
         <p class="proof-note">Your code is graded in a sandbox, with the network off.</p>
-        <p class="proof-note">In our own tests with six models, Codemm's checks turned away 17 bad exercises and setups across 12 runs, and none of them reached the learner. <a href="https://github.com/iignaite/Codemm/blob/main/docs/bench/results.md">See the test results</a></p>
+        <p class="proof-note">In our tests, Codemm caught 17 bad exercises and setups. None reached the learner. <a href="https://github.com/iignaite/Codemm/blob/main/docs/bench/results.md">See the test results</a></p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="needs">
       <div class="wrap">
         <h2 id="needs" class="center-title">What you need</h2>
-        <p class="center-lead">The app includes everything else. No Node.js, npm or terminal.</p>
+        <p class="center-lead">No Node.js, npm or terminal.</p>
         <ul class="needs">
           <li>
             <h3>A Mac or a Windows PC</h3>
@@ -221,7 +221,7 @@
           </li>
           <li>
             <h3>Docker Desktop</h3>
-            <p>Codemm installs it for you if it's missing. No admin rights, as on many school computers? You can still practice programs that read input and print output, in languages like Python.</p>
+            <p>Codemm installs it if it's missing. No admin rights? You can still practice in languages like Python.</p>
           </li>
           <li>
             <h3>A coding agent</h3>
@@ -235,7 +235,7 @@
       <div class="wrap final-in">
         <img class="final-mark" src="/favicon.svg" alt="" width="64" height="64">
         <h2 id="final">Start learning with Codemm.</h2>
-        <p class="center-lead">Codemm launches your agent, with your own account and the model you choose. It never calls a model API, and never reads, stores or asks for your credentials.</p>
+        <p class="center-lead">Your account, your model. Codemm never reads or stores your credentials.</p>
         <div class="download" data-download>
           <a class="btn primary big" href="https://github.com/iignaite/Codemm/releases">
             <span class="btn-label">Download</span>
@@ -254,7 +254,6 @@
         <div class="after">
           <section class="card first-launch" aria-labelledby="first-launch-title" data-unsigned hidden>
             <h2 id="first-launch-title">Opening Codemm the first time</h2>
-            <p>These builds aren't signed yet, so the first launch takes one extra step.</p>
             <dl>
               <dt>Mac</dt>
               <dd>Open Codemm once, then choose System Settings, Privacy &amp; Security, Open Anyway.</dd>

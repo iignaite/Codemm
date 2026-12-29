@@ -77,7 +77,17 @@ test('the site asks for one thing, an email address, and only on the home page',
     // What you need names the agents and Docker.
     assert.match(page, /id="needs"[\s\S]*?Docker Desktop[\s\S]*?Claude Code, Codex or Cursor, signed in/);
     // The measured claim links to the results it comes from.
-    assert.match(page, /turned away 17 bad exercises and setups across 12 runs[^<]*<a href="https:\/\/github\.com\/iignaite\/Codemm\/blob\/main\/docs\/bench\/results\.md">/);
+    assert.match(page, /Codemm caught 17 bad exercises and setups\. None reached the learner\. <a href="https:\/\/github\.com\/iignaite\/Codemm\/blob\/main\/docs\/bench\/results\.md">/);
+    // Short copy: each step, card and note says what the learner does in 20 words or fewer.
+    const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
+    for (const [, text] of main.matchAll(/<(?:p|dd|li|label)\b[^>]*>([\s\S]*?)<\/(?:p|dd|li|label)>/g)) {
+      const words = text.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean);
+      assert.ok(words.length <= 20, words.join(' '));
+    }
+    assert.match(main, /<h3>Connect your agent\.<\/h3>\s*<p>Claude Code, Codex or Cursor\. Codemm checks your computer first\.<\/p>/);
+    assert.match(main, /<h3>Agree to setup once\.<\/h3>\s*<p>You see the files before anything is built\.<\/p>/);
+    assert.match(main, /Your account, your model\. Codemm never reads or stores your credentials\./);
+    assert.doesNotMatch(main, /aren't signed yet|includes everything else|never calls a model API/);
     assert.match(page, /reject the incorrect versions your agent wrote/);
     assert.match(page, /with your own account/);
     // The launch video plays only when asked (no autoplay, nothing downloaded up front),
