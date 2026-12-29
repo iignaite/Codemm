@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build, siteUrl } from '../build.mjs';
@@ -27,7 +27,7 @@ test('the build fills in every absolute URL', () => {
   }
 });
 
-test('the site is static and collects no personal data', () => {
+test('the site asks for one thing, an email address, and only on the home page', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'codemm-site-')), 'dist');
   try {
     build(out, {});
@@ -36,13 +36,26 @@ test('the site is static and collects no personal data', () => {
     assert.deepEqual(html, ['index.html', 'tutors.html']);
     for (const name of html) {
       const p = readFileSync(join(out, name), 'utf8');
-      // No forms or inputs, no inline code, and no tracking beyond Vercel Web Analytics
-      // (cookieless, aggregate page views). No Speed Insights or other trackers.
-      assert.doesNotMatch(p, /<form|<input|<textarea|speed-insights|gtag|googletagmanager|cookie/i, name);
+      // No inline code, and no tracking beyond Vercel Web Analytics (cookieless, aggregate
+      // page views). No Speed Insights or other trackers.
+      assert.doesNotMatch(p, /<textarea|<select|speed-insights|gtag|googletagmanager|cookie/i, name);
+      if (name !== 'index.html') assert.doesNotMatch(p, /<form|<input/i, name);
       assert.deepEqual(p.match(/_vercel\/[a-z-]+\/script\.js/g), ['_vercel/insights/script.js'], name);
       assert.doesNotMatch(p, /<script(?![^>]*\b(src=|type="application\/ld\+json"))|\son[a-z]+=|style="/, name);
     }
     const page = readFileSync(join(out, 'index.html'), 'utf8');
+    // One form: release emails. It takes the place of the "Watch on GitHub" line, stays
+    // hidden until signup.js runs, and has a labelled address box and a field people never see.
+    assert.equal(page.match(/<form/g).length, 1);
+    assert.match(page, /<form class="signup" data-signup hidden>\s*<label for="signup-email">Not at your computer\? Get an email when a new version is out\.<\/label>/);
+    assert.deepEqual(page.match(/<input[^>]*>/g), [
+      '<input id="signup-email" name="email" type="email" autocomplete="email" required maxlength="254">',
+      '<input name="website" tabindex="-1" autocomplete="off" hidden>',
+    ]);
+    assert.match(page, /<button class="btn secondary" type="submit"><span class="btn-label">Notify me<\/span><\/button>/);
+    assert.match(page, /<p class="signup-status" role="status"><\/p>\s*<\/form>/);
+    assert.match(page, /<script type="module" src="\/signup\.js"><\/script>/);
+    assert.doesNotMatch(page, /watch-note|Watch Codemm on GitHub/);
     // The agents' logos, by the owner's choice, each named for screen readers, and the
     // footer still says they're trademarks of their owners.
     for (const [name, file] of [['Claude Code', 'claude'], ['Codex', 'codex'], ['Cursor', 'cursor']]) {
@@ -103,10 +116,10 @@ test('the tutor report card shows the hint round from the bench, with its limits
   assert.equal(page.match(/class="btn primary/g)?.length, 1);
 });
 
-test('Vercel serves files only, with a CSP that reaches only this site and GitHub', () => {
+test('Vercel serves files and one function, with a CSP that reaches only this site and GitHub', () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   assert.equal(config.functions, undefined);
-  assert.equal(existsSync(new URL('../api', import.meta.url)), false);
+  assert.deepEqual(readdirSync(new URL('../api', import.meta.url)), ['subscribe.js']);
   const csp = config.headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
   assert.match(csp, /default-src 'none'/);
   assert.match(csp, /script-src 'self';/);

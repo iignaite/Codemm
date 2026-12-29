@@ -1,10 +1,11 @@
 // A local stand-in for Vercel: serves dist/ with clean URLs and vercel.json's
-// headers. No Vercel account needed.
+// headers, and the sign-up function. No Vercel account needed.
 // Usage: npm run build && npm run dev
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { subscribe } from '../lib/subscribe.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
@@ -24,6 +25,12 @@ createServer((req, res) => serve(req, res).catch(() => {
 async function serve(req, res) {
   const url = new URL(req.url, `http://${req.headers.host ?? `localhost:${port}`}`);
   const extra = headersFor(url.pathname);
+  if (url.pathname === '/api/subscribe') {
+    const body = req.method === 'POST' ? Buffer.concat(await Array.fromAsync(req)) : undefined;
+    const out = await subscribe(new Request(url, { method: req.method, headers: req.headers, body }), process.env);
+    res.writeHead(out.status, Object.fromEntries([...extra, ...out.headers]));
+    return res.end();
+  }
   let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
   if (path.endsWith('/')) path += 'index.html';
   if (!extname(path)) path += '.html';
